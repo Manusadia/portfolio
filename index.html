@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Manuel Saadia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: línea de tiempo vertical de los 13 a los 17; los proyectos chicos son tarjetas compactas y Orion Lux y C.R.O.P. son bloques grandes con su propia identidad */
+:root{
+  --paper:#F3F4F1;
+  --surface:#FFFFFF;
+  --ink:#15171D;
+  --muted:#5B606B;
+  --line:#D9DBD6;
+  --accent:#2F4BFF;
+  --accent-soft:#E4E8FF;
+  --sun:#FFC93C;
+  --display:"Instrument Serif", Georgia, "Times New Roman", serif;
+  --body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#111318; --surface:#191C23; --ink:#ECEDEF; --muted:#9CA1AC; --line:#2B2F38;
+    --accent:#7D8FFF; --accent-soft:#1E2445; --sun:#FFC93C; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#111318; --surface:#191C23; --ink:#ECEDEF; --muted:#9CA1AC; --line:#2B2F38;
+  --accent:#7D8FFF; --accent-soft:#1E2445; --sun:#FFC93C; color-scheme: dark;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+.pendiente{border:1.5px dashed var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:0 6px;font-weight:600;white-space:nowrap}
+.nota{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted);padding:14px 0;border-bottom:1px solid var(--line)}
+.nota .pendiente{font-size:13px}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:56px;align-items:center;padding:64px 0 56px}
+.foto{position:relative;aspect-ratio:1}
+.foto img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:6px solid var(--surface);box-shadow:0 18px 40px -20px rgba(0,0,0,.35)}
+.foto::after{content:"";position:absolute;right:4%;bottom:6%;width:20%;aspect-ratio:1;border-radius:50%;background:var(--sun);border:5px solid var(--paper)}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.hero h1{font-size:clamp(48px,7vw,88px);margin:12px 0 18px}
+.hero h1 em{color:var(--accent)}
+.hero .lead{font-size:20px;max-width:36ch}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.stat b{display:block;font-family:var(--display);font-size:clamp(64px,8vw,96px);font-weight:400;line-height:.9;font-variant-numeric:tabular-nums;color:var(--accent)}
+.stat span{display:block;margin-top:10px;font-size:17px;font-weight:600;line-height:1.3}
+@media (max-width:560px){.stats{grid-template-columns:1fr}}
+
+/* Línea de tiempo */
+.seccion-titulo{padding:56px 0 8px;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.seccion-titulo h2{font-size:clamp(36px,5vw,56px)}
+.seccion-titulo p{color:var(--muted);max-width:40ch}
+.timeline{list-style:none;margin:0;padding:24px 0 40px;position:relative}
+.timeline::before{content:"";position:absolute;left:111px;top:24px;bottom:40px;width:2px;background:var(--line)}
+.parada{display:grid;grid-template-columns:96px 1fr;gap:48px;padding:16px 0;position:relative}
+.parada::before{content:"";position:absolute;left:105px;top:36px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--accent)}
+.edad{text-align:right;padding-top:4px}
+.edad b{display:block;font-family:var(--display);font-size:60px;font-weight:400;line-height:.9;font-variant-numeric:tabular-nums}
+.edad span{display:block;margin-top:6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;line-height:1.3}
+
+.tarjeta{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 28px}
+.tarjeta h3{font-size:32px;margin:4px 0 8px}
+.rubro{font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+.que-hice{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.que-hice li{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--muted)}
+.aprendi{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.aprendi strong{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.aprendi q{font-family:var(--display);font-style:italic;font-size:22px;line-height:1.3;quotes:"“" "”"}
+
+/* Destacados */
+.parada.destacada{padding:28px 0}
+.parada.destacada::before{width:22px;height:22px;left:101px;top:44px;border-width:4px}
+.destacada .edad b{font-size:76px}
+.grande{border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1.15fr 1fr;border:0;padding:0;background:var(--b-bg);color:var(--b-ink)}
+.grande .texto{padding:40px 40px 36px}
+.grande h3{font-size:clamp(44px,5.5vw,64px);margin:10px 0 14px;color:var(--b-ink)}
+.grande p{color:var(--b-soft)}
+.grande .rubro{color:var(--b-acc)}
+.grande .que-hice li{border-color:var(--b-line);color:var(--b-soft)}
+.grande .aprendi{border-color:var(--b-line)}
+.grande .aprendi strong{color:var(--b-soft)}
+.grande .aprendi q{color:var(--b-ink);font-size:26px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--b-bg);background:var(--b-acc);border-radius:999px;padding:5px 12px}
+.datos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.datos div{border-top:1px solid var(--b-line);padding-top:10px}
+.datos b{display:block;font-family:var(--display);font-size:28px;font-weight:400;color:var(--b-ink);line-height:1.1}
+.datos span{font-size:12.5px;color:var(--b-soft);line-height:1.35;display:block;margin-top:2px}
+.visual{position:relative;min-height:320px;display:flex;align-items:center;justify-content:center}
+
+.orion{--b-bg:#0A0A0B;--b-ink:#F1F1F3;--b-soft:#A9ACB3;--b-acc:#D6D8DD;--b-line:#2A2B2F}
+.orion .visual{background:#000}
+.orion .visual img{width:100%;max-width:440px;height:auto;object-fit:contain}
+.orion h3{letter-spacing:.02em}
+
+.crop{--b-bg:#0B2730;--b-ink:#EEF7F3;--b-soft:#A6C3BE;--b-acc:#7BE0A6;--b-line:#21434C}
+.crop .visual{background:#081E25}
+.crop .visual svg{width:100%;height:100%;position:absolute;inset:0}
+.crop .marca{display:flex;align-items:center;gap:14px}
+.crop .marca img{width:52px;height:52px;border-radius:12px;image-rendering:auto}
+
+
+.tarjeta.con-imagen{display:grid;grid-template-columns:1fr 230px;gap:28px;align-items:start}
+.foto-proy{position:relative;border-radius:10px;overflow:hidden;background:#000}
+.foto-proy img{width:100%;height:auto}
+.foto-proy .logo-bb{position:absolute;left:10px;top:10px;width:64px;border-radius:6px;box-shadow:0 6px 16px -6px rgba(0,0,0,.6)}
+.contacto a{color:var(--ink);font-weight:700;text-decoration:none}
+.contacto a:hover{color:var(--accent)}
+@media (max-width:860px){.tarjeta.con-imagen{grid-template-columns:1fr}.foto-proy{max-width:320px}}
+.tarjeta.con-logo{display:grid;grid-template-columns:1fr 170px;gap:28px;align-items:center}
+.logo-tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;align-items:center;justify-content:center;aspect-ratio:1}
+.hecho-con{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;font-weight:600;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 14px 5px 6px}
+.hecho-con img{width:28px;height:28px;background:#fff;border-radius:50%;padding:2px}
+@media (max-width:860px){.tarjeta.con-logo{grid-template-columns:1fr}.logo-tile{max-width:150px}}
+.captura{margin:18px 0 0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#111}
+.captura figcaption{font-size:13px;color:var(--muted);background:var(--surface);padding:8px 12px;border-top:1px solid var(--line)}
+.grande .pitch{grid-column:1/-1;margin:0;border-top:1px solid var(--b-line)}
+.grande .pitch img{width:100%;height:auto}
+.grande .pitch figcaption{padding:12px 40px 16px;font-size:14px;color:var(--b-soft)}
+@media (max-width:860px){.grande .pitch figcaption{padding:12px 24px 16px}}
+/* Por qué antes de los 18 */
+.porque{background:var(--ink);color:var(--paper);border-radius:20px;padding:56px 48px;margin:24px 0 64px}
+.porque h2{font-size:clamp(36px,5vw,60px);max-width:16ch}
+.porque h2 em{color:var(--sun)}
+.porque .intro{margin-top:16px;max-width:58ch;opacity:.85}
+.razones{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 40px;margin-top:40px;padding:0;list-style:none;counter-reset:r}
+.razones li{counter-increment:r;padding-top:18px;border-top:1px solid color-mix(in srgb, var(--paper) 25%, transparent)}
+.razones li::before{content:counter(r,decimal-leading-zero);font-weight:800;font-size:13px;color:var(--sun);letter-spacing:.1em}
+.razones h3{font-family:var(--body);font-weight:700;font-size:19px;margin:6px 0}
+.razones p{opacity:.8;font-size:15.5px}
+
+/* Cierre */
+.cierre{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;padding:0 0 72px;align-items:start}
+.cierre h2{font-size:clamp(34px,4.5vw,52px)}
+.cierre p{color:var(--muted);margin-top:14px;max-width:46ch}
+.contacto{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:14px}
+.contacto div{display:flex;justify-content:space-between;gap:16px;font-size:15px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.contacto div:last-child{border-bottom:0;padding-bottom:0}
+.contacto span{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color:var(--muted)}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:32px;padding-top:40px}
+  .foto{max-width:240px}
+  .grande{grid-template-columns:1fr}
+  .grande .visual{min-height:260px;order:-1}
+  .grande .texto{padding:28px 24px}
+  .razones{grid-template-columns:1fr}
+  .cierre{grid-template-columns:1fr}
+  .porque{padding:40px 24px}
+}
+@media (max-width:560px){
+  .timeline::before{left:7px}
+  .parada,.parada.destacada{grid-template-columns:1fr;gap:10px;padding-left:32px}
+  .parada::before{left:1px;top:30px}
+  .parada.destacada::before{left:-3px;top:36px}
+  .edad{text-align:left;display:flex;align-items:baseline;gap:10px}
+  .edad b,.destacada .edad b{font-size:48px}
+  .tarjeta{padding:22px}
+  .datos{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="foto"><img src="img/foto.jpg" alt="Manuel Saadia"></div>
+    <div>
+      <p class="eyebrow">Portfolio · Marketing con orientación emprendedora · UADE</p>
+      <h1>Manuel Saadia. Emprendo desde los <em>13</em>.</h1>
+      <p class="lead">Ocho proyectos antes de los 18: ropa, perfumes, una web, un videojuego, inversiones, lavado de autos, una marca de joyas y una startup de agro con inteligencia artificial.</p>
+      <div class="stats">
+        <div class="stat"><b>8</b><span>proyectos</span></div>
+        <div class="stat"><b>13</b><span>años tenía en el primero</span></div>
+        <div class="stat"><b>2</b><span>marcas activas hoy</span></div>
+      </div>
+    </div>
+  </header>
+</div>
+
+<main class="wrap">
+  <div class="seccion-titulo">
+    <h2>Mi recorrido</h2>
+    <p>Cada proyecto me enseñó algo que el siguiente necesitaba.</p>
+  </div>
+
+  <ol class="timeline">
+    <li class="parada">
+      <div class="edad"><b>13</b><span>años</span></div>
+      <article class="tarjeta con-imagen">
+        <div>
+        <p class="rubro">Moda</p>
+        <h3>BlackBear</h3>
+        <p>Mi primera marca. Diseñaba y vendía buzos: me enfoqué en un solo producto y lo hice bien, desde la identidad hasta la venta.</p>
+        <ul class="que-hice"><li>Identidad de marca</li><li>Un solo producto</li><li>Venta directa</li></ul>
+        <div class="aprendi"><strong>Lo que aprendí</strong><q>Una idea vale recién cuando alguien paga por ella.</q></div>
+        </div>
+        <figure class="foto-proy" style="margin:0"><img src="img/blackbear-buzo.jpg" alt="Buzo de BlackBear"><img class="logo-bb" src="img/blackbear-logo.jpg" alt="Logo de BlackBear"></figure>
+      </article>
+    </li>
+
+    <li class="parada">
+      <div class="edad"><b>15</b><span>años</span></div>
+      <article class="tarjeta con-imagen">
+        <div>
+        <p class="rubro">Reventa</p>
+        <h3>Venta de perfumes</h3>
+        <p>Revendía perfumes a compañeros de ORT y también a clientes de afuera del colegio. Fue mi primer contacto con márgenes, stock y atención uno a uno.</p>
+        <ul class="que-hice"><li>Proveedores</li><li>Precios y margen</li><li>Clientes fuera de mi círculo</li></ul>
+        <div class="aprendi"><strong>Lo que aprendí</strong><q>La ganancia se define cuando comprás, no cuando vendés.</q></div>
+        </div>
+        <figure class="foto-proy" style="margin:0"><img src="img/perfumes.jpg" alt="Perfumes importados como los que revendía"></figure>
+      </article>
+    </li>
+
+    <li class="parada">
+      <div class="edad"><b>3º</b><span>año<br>secundaria</span></div>
+      <article class="tarjeta con-logo">
+        <div>
+        <p class="rubro">Web · Alimentación</p>
+        <h3>NutriPlan</h3>
+        <p>Una web que te armaba una dieta especial según tu objetivo. La construí completa, pero nadie la usó. Fue mi fracaso más útil.</p>
+        <ul class="que-hice"><li>Diseño web</li><li>Producto digital</li><li>Validación</li></ul>
+        <div class="aprendi"><strong>Lo que aprendí</strong><q>Antes de construir, hay que preguntar si alguien lo quiere.</q></div>
+        </div>
+        <div class="logo-tile"><img src="img/nutriplan.png" alt="Logo de NutriPlan"></div>
+      </article>
+    </li>
+
+    <li class="parada">
+      <div class="edad"><b>4º</b><span>año<br>secundaria</span></div>
+      <article class="tarjeta">
+        <p class="rubro">Videojuego</p>
+        <h3>Toydefense</h3>
+        <p>Un juego donde los juguetes cobran vida de noche y defienden la cama de un nene para que no se despierte. Lo desarrollé de la idea a la versión jugable, modelando los personajes y escenarios en 3D.</p>
+        <span class="hecho-con"><img src="img/blender.png" alt="">Hecho con Blender</span>
+        <ul class="que-hice"><li>Modelado 3D</li><li>Programación</li><li>Diseño de juego</li><li>Historia y personajes</li></ul>
+        <div class="aprendi"><strong>Lo que aprendí</strong><q>Terminar algo es la parte más difícil, y la que más enseña.</q></div>
+      </article>
+    </li>
+
+    <li class="parada">
+      <div class="edad"><b>16</b><span>años</span></div>
+      <article class="tarjeta">
+        <p class="rubro">Finanzas</p>
+        <h3>Inversiones</h3>
+        <p>Empecé a estudiar el mercado: acciones, ETFs, cripto y trading de divisas. Armé mi propia cartera y aprendí a medir el riesgo antes de entrar.</p>
+        <figure class="captura"><img src="img/trading.jpg" alt="Plataforma de trading con el gráfico del par euro-dólar"><figcaption>Mi cuenta de trading operando el par euro-dólar</figcaption></figure>
+        <ul class="que-hice"><li>Acciones y ETFs</li><li>Cripto</li><li>Trading de divisas</li><li>Gestión de riesgo</li></ul>
+        <div class="aprendi"><strong>Lo que aprendí</strong><q>El dinero también trabaja, si le das tiempo.</q></div>
+      </article>
+    </li>
+
+    <li class="parada">
+      <div class="edad"><b>16</b><span>años</span></div>
+      <article class="tarjeta con-imagen">
+        <div>
+        <p class="rubro">Servicios</p>
+        <h3>Lavado de autos</h3>
+        <p>Pasé de vender productos a vender un servicio: lavado interior y exterior a domicilio, en el día. Diseñé el flyer, organicé turnos, conseguí clientes del barrio y aprendí que el cliente que vuelve vale más que el nuevo.</p>
+        <ul class="que-hice"><li>Flyer y promoción</li><li>Agenda de turnos</li><li>Clientes recurrentes</li><li>Boca en boca</li></ul>
+        <div class="aprendi"><strong>Lo que aprendí</strong><q>En un servicio, lo que vendés es confianza.</q></div>
+        </div>
+        <figure class="foto-proy" style="margin:0"><img src="img/lavado.jpg" alt="Flyer del servicio de lavado de autos"></figure>
+      </article>
+    </li>
+
+    <li class="parada destacada">
+      <div class="edad"><b>17</b><span>años</span></div>
+      <article class="tarjeta grande orion">
+        <div class="texto">
+          <span class="chip">Proyecto destacado</span>
+          <p class="rubro" style="margin-top:18px">Joyería de laboratorio · con socio</p>
+          <h3>Orion Lux</h3>
+          <p>Marca de joyas de moissanita y plata 925 para Argentina y Latinoamérica. Posicionamos la moissanita como una piedra superior, no como una imitación del diamante, y construimos todo alrededor de esa idea.</p>
+          <div class="datos">
+            <div><b>Negro y plata</b><span>Identidad visual completa</span></div>
+            <div><b>Packaging</b><span>Terciopelo, lacre y certificado de autenticidad</span></div>
+            <div><b>Meta Ads</b><span>Contenido para Instagram y pauta paga</span></div>
+          </div>
+          <ul class="que-hice"><li>Branding</li><li>Estrategia de contenido</li><li>Publicidad digital</li><li>Análisis de rentabilidad</li></ul>
+          <div class="aprendi"><strong>Lo que aprendí</strong><q>En un producto premium, la marca es la mitad del producto.</q></div>
+        </div>
+        <div class="visual"><img src="img/orion.jpg" alt="Logo de Orion Lux, joyería de laboratorio"></div>
+      </article>
+    </li>
+
+    <li class="parada destacada">
+      <div class="edad"><b>17</b><span>años</span></div>
+      <article class="tarjeta grande crop">
+        <div class="texto">
+          <span class="chip">Startup en marcha</span>
+          <div class="marca" style="margin-top:18px">
+            <img src="img/crop.png" alt="Logo de C.R.O.P.">
+            <p class="rubro">Agro + inteligencia artificial · en equipo</p>
+          </div>
+          <h3>C.R.O.P.</h3>
+          <p>Analiza campos con imágenes satelitales e inteligencia artificial para ayudar a decidir qué hacer en cada lote. Nació como proyecto académico en equipo y hoy lo estamos convirtiendo en startup.</p>
+          <div class="datos">
+            <div><b>Satélites</b><span>Imágenes de Sentinel y Google Earth Engine</span></div>
+            <div><b>IA</b><span>Mi rol: integrar Gemini y coordinar el sistema</span></div>
+            <div><b>Mercado</b><span>Productores chicos y medianos y empresas del agro</span></div>
+          </div>
+          <ul class="que-hice"><li>Producto tecnológico</li><li>Trabajo en equipo</li><li>Modelo de negocio</li></ul>
+          <div class="aprendi"><strong>Lo que aprendí</strong><q>La tecnología resuelve; el negocio decide para quién.</q></div>
+        </div>
+        <div class="visual" aria-hidden="true">
+          <svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <pattern id="surco" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="6" fill="none"/><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-opacity=".12" stroke-width="2"/></pattern>
+            </defs>
+            <g transform="rotate(-12 200 210)">
+              <rect x="-40" y="10" width="170" height="130" fill="#2E8B57"/>
+              <rect x="134" y="10" width="120" height="130" fill="#7BC96F"/>
+              <rect x="258" y="10" width="200" height="130" fill="#C9D46A"/>
+              <rect x="-40" y="144" width="110" height="150" fill="#E3B55B"/>
+              <rect x="74" y="144" width="190" height="150" fill="#3FA463"/>
+              <rect x="268" y="144" width="190" height="150" fill="#1F6E46"/>
+              <rect x="-40" y="298" width="200" height="160" fill="#9ACD6B"/>
+              <rect x="164" y="298" width="130" height="160" fill="#D9824B"/>
+              <rect x="298" y="298" width="160" height="160" fill="#4CB36C"/>
+              <rect x="-60" y="0" width="540" height="470" fill="url(#surco)"/>
+            </g>
+            <rect x="0" y="0" width="400" height="420" fill="#08262E" opacity=".18"/>
+            <rect x="120" y="178" width="128" height="112" fill="none" stroke="#7BE0A6" stroke-width="2.5" stroke-dasharray="7 5"/>
+            <circle cx="248" cy="178" r="5" fill="#7BE0A6"/>
+            <g font-family="Manrope, sans-serif" font-weight="700">
+              <rect x="126" y="130" width="148" height="34" rx="17" fill="#0B2730"/>
+              <text x="200" y="152" text-anchor="middle" fill="#EEF7F3" font-size="13">Lote 14 · salud 0,72</text>
+            </g>
+          </svg>
+        </div>
+        <figure class="pitch"><img src="img/crop-pitch.jpg" alt="Manuel y su equipo presentando C.R.O.P. en un escenario"><figcaption>Presentando C.R.O.P. en vivo con mi equipo</figcaption></figure>
+      </article>
+    </li>
+  </ol>
+
+  <section class="porque" aria-labelledby="porque-titulo">
+    <h2 id="porque-titulo">Por qué emprender <em>antes de los 18</em></h2>
+    <p class="intro">Empezar joven no garantiza que todo salga bien. Garantiza que los errores salgan baratos y que el aprendizaje llegue temprano.</p>
+    <ul class="razones">
+      <li><h3>El error cuesta poco</h3><p>Nadie usó NutriPlan, y no pasó nada grave. A esta edad, cada fracaso es una clase y no una crisis.</p></li>
+      <li><h3>Se aprende haciendo</h3><p>Precios, proveedores, clientes y redes los entendí vendiendo, antes de verlos en una materia.</p></li>
+      <li><h3>Cada proyecto suma al siguiente</h3><p>BlackBear me dio la marca; los perfumes, el margen; NutriPlan y Toydefense, la parte técnica; el lavado, el servicio. Orion Lux y C.R.O.P. usan todo eso junto.</p></li>
+      <li><h3>Llegás a la facultad con preguntas reales</h3><p>Estudio Marketing sabiendo para qué me sirve cada tema, porque ya me choqué con esos problemas.</p></li>
+    </ul>
+  </section>
+
+  <section class="cierre" aria-labelledby="cierre-titulo">
+    <div>
+      <h2 id="cierre-titulo">Lo que viene</h2>
+      <p>Convertir C.R.O.P. en una startup real, hacer crecer Orion Lux y aplicar lo que aprenda en UADE a proyectos concretos desde el primer cuatrimestre.</p>
+    </div>
+    <div class="contacto">
+      <div><span>Instagram</span><a href="https://www.instagram.com/manusaadia/">@manusaadia</a></div>
+      <div><span>LinkedIn</span><b>Manuel Saadia</b></div>
+      <div><span>Mail</span><b>manu2020saadia@gmail.com</b></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Manuel Saadia · Portfolio 2026</div></footer>
+</body>
+</html>
